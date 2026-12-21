@@ -28,7 +28,7 @@ const path = Astro.url.pathname;
     <span class="board-switch" aria-label="Exam board">
       <a href="/aqa/" aria-current={B.id === 'aqa' ? 'true' : undefined}>AQA</a><a href="/edexcel/" aria-current={B.id === 'edexcel' ? 'true' : undefined}>Edexcel</a>
     </span>
-    {B.id && <button class="search-toggle" type="button" id="search-toggle" aria-expanded="false" aria-controls="search-panel"><Icon name="target" /><span class="lbl">Search</span></button>}
+    {B.id && <button class="search-toggle" type="button" id="search-toggle" aria-expanded="false" aria-controls="search-panel"><Icon name="search" /><span class="lbl">Search</span></button>}
   </div>
   {B.id && <Search />}
 </header>

@@ -33,9 +33,9 @@ const plain = (s: string) => s.replace(/\[synoptic link \d\]/gi, '').trim();
   </div>
   <div class="score-note" id="myscore" hidden></div>
 
-  <h2 class="h-ico"><Icon name="checklist" />Specification</h2>
+  <details class="spec-fold"><summary><h2 class="h-ico"><Icon name="checklist" />Specification <span class="muted">({topic.statements.length})</span></h2></summary>
   <ul class="spec-list">{topic.statements.map((id) => <li><strong>{id}</strong> {plain(topic.statementText[id] || '')}{(topic.levels?.[id] === 'A level only' || (B.id === 'aqa' && !topic.asStatements?.includes(id))) && <span class="pill pill-hard" style="margin-left:.4rem">A level only</span>}</li>)}</ul>
-  <p class="muted small-text">In the board's own words. <a href="/specification/">Tick these off on the checklist</a>.</p>
+  <p class="muted small-text">In the board's own words. <a href="/specification/">Tick these off on the checklist</a>.</p></details>
 
   {essays.length > 0 && <><h2 class="h-ico"><Icon name="pen" />Every essay set on this topic</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Q</th><th>Marks</th><th>Title</th></tr></thead>
