@@ -1,11 +1,13 @@
 ---
+import { groupIcon, iconSvg } from '../lib/icons.js';
 import Base from '../layouts/Base.astro';
 import { allTopics, allQuestions, allPapers, groupInfo, B, GROUPS } from '../lib/data';
 import tutors from '../data/tutors.json';
 import Icon from '../components/Icon.astro';
 // The root page (shared build) asks which board; each board build renders its own home page at /aqa/ or /edexcel/.
 const top = (B.homeTop || []).map((s: string) => allTopics.find((t) => t.slug === s)).filter(Boolean);
-const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts }));
+const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts, k: groupIcon(t.group) }));
+const icons = Object.fromEntries([...new Set(topics.map((t) => t.k))].map((k) => [k, iconSvg(k)]));
 const essays = allQuestions.filter((q) => (B.essayMarks || []).includes(q.marks)).length;
 const latest = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => b.year - a.year)[0]?.series;
 const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year - b.year)[0]?.series;
@@ -19,7 +21,7 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
     <a class="tile-card" href="/edexcel/"><Icon name="book" /><strong>Edexcel</strong><span>A level 9GE0 and AS 8GE0: tectonics, glaciated and coastal landscapes, globalisation, regenerating and diverse places, water and carbon cycles, superpowers, Paper 3</span></a>
   </div>
   <p class="muted">Not sure which board? It is on the front of your past papers and your school's exam timetable: AQA papers are coded 7037 (AS 7036), Edexcel papers 9GE0 (AS 8GE0).</p>
-  <h2>Specialist Geography tutors</h2>
+  <h2 class="h-ico"><Icon name="users" />Specialist Geography tutors</h2>
   <p>Online one-to-one lessons with experienced heads of Geography who teach every week and know what the examiners reward. {tutors.map((t, i) => <>{i ? ' and ' : ''}<a href="/tutors/">{t.name}</a></>)} teach AS and A level on both boards.</p>
   <div class="btn-row"><a class="btn" href="/tutors/"><Icon name="users" />Meet the tutors</a></div>
 </Base>
@@ -43,16 +45,16 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
     <a href="/mock/"><Icon name="timer" />Mock</a>
   </nav>
 
-  <label for="topic-search" class="muted">Find a topic</label>
+  <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder={B.searchHint} autocomplete="off" />
 
-  <h2 class="strand-head">Most-examined topics</h2>
+  <h2 class="strand-head h-ico"><Icon name="star" />Most-examined topics</h2>
   <ul class="topic-list" id="topic-list">
-    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span>{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} parts</span></a></li>)}
+    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={groupIcon(t.group)} />{t.name}</span><span class="strand"><span class={`badge badge-${groupInfo(t.group).badge}`}>{groupInfo(t.group).short}</span> {t.parts} parts</span></a></li>)}
   </ul>
   <p><a href="/questions/">{`All ${allTopics.length} topics in ${GROUPS.length} ${B.id === 'edexcel' ? 'specification topics' : 'specification sections'}`}</a></p>
 
-  <h2>Everything on the site</h2>
+  <h2 class="h-ico"><Icon name="layers" />Everything on the site</h2>
   <div class="tiles">
     <a class="tile-card" href="/past-papers/"><Icon name="file" /><strong>Past papers</strong><span>Every {B.alCode} and {B.asCode} paper since {first} with a question-by-question table</span></a>
     <a class="tile-card" href="/practice/"><Icon name="target" /><strong>Practice</strong><span>Real questions one at a time, self-marked against the mark scheme and its levels</span></a>
@@ -67,7 +69,7 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
     <a class="tile-card" href="/tutors/"><Icon name="users" /><strong>Tutors</strong><span>Online one-to-one {B.short} Geography lessons with experienced heads of Geography</span></a>
   </div>
 
-  <script define:vars={{ topics, store: B.store }}>
+  <script define:vars={{ topics, icons, store: B.store }}>
     try {
       const ticks = JSON.parse(localStorage.getItem(store + '-spec') || '{}'), scores = JSON.parse(localStorage.getItem(store + '-scores') || '{}');
       const nTicks = Object.values(ticks).filter(Boolean).length, rows = Object.entries(scores);
@@ -88,7 +90,7 @@ const first = allPapers.filter((p) => p.kind === 'exam').sort((a, b) => a.year -
       if (!q) { list.innerHTML = initial; return; }
       const items = topics.filter((t) => t.name.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, '-')));
       list.innerHTML = items.length
-        ? items.map((t) => `<li><a href="/questions/${t.slug}/"><span>${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
+        ? items.map((t) => `<li><a href="/questions/${t.slug}/"><span class="t-ico">${icons[t.k] || ''}${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
         : '<li class="muted">No topic matches that. <a href="/questions/">Browse all topics</a>.</li>';
     });
   </script>

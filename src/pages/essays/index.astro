@@ -15,7 +15,7 @@ const minPerMark = B.id === 'aqa' ? 1.25 : 1.3;
   <h1>Every essay title, and a timed practice tool</h1>
   <p>{essays.length} essay questions from {B.short} Geography papers since {B.since}: {marksList.map((m, i) => <>{i ? ', ' : ''}{count(m)} worth {m} marks</>)}. Grouped by topic with the series each appeared in. Pick one to write under timed conditions (about {minPerMark} minutes a mark, the exam's pace), then open the mark scheme with its levels and indicative content and award yourself a level.</p>
   <p class="muted">{B.levelsNote}</p>
-  <h2>Timed essay</h2>
+  <h2 class="h-ico"><Icon name="timer" />Timed essay</h2>
   <div class="panel">
     <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name}</button>)}</div>
     <div class="chips" data-group="marks"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button>{marksList.map((m) => <button class="chip" type="button" data-v={String(m)}>{m}-mark</button>)}</div>
@@ -26,7 +26,7 @@ const minPerMark = B.id === 'aqa' ? 1.25 : 1.3;
     <div id="card"></div>
     <p class="muted">Open the mark scheme under the question and tap the level your answer reaches to save a score.</p>
   </div>
-  <h2>All titles by topic</h2>
+  <h2 class="h-ico"><Icon name="book" />All titles by topic</h2>
   {byTopic.map(([t, qs]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({qs.length})</span></h3>
     <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Marks</th><th>Title</th></tr></thead>
     <tbody>{qs.map((q) => <tr><td>{q.series}</td><td>{q.level === 'AS' ? 'AS ' : ''}{q.paper} Q{q.question}</td><td>{q.marks}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{title(q)}</a></td></tr>)}</tbody></table></div></>)}

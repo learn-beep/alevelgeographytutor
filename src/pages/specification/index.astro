@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import Hint from '../../components/Hint.astro';
 import spec from '../../data/spec.json';
@@ -19,7 +20,7 @@ const plain = (t: string) => t.replace(/\[synoptic link \d\]/gi, '').trim();
   <p>Every {B.id === 'edexcel' ? 'key idea' : 'content point'} in the {B.spec} In the board's own words. Tick what you're confident with; ticks are saved in this browser only. {B.id === 'edexcel' ? 'Topics 5 to 8 are A level only; AS covers Topics 1 to 4 with the same key ideas.' : 'Content that is not in the AS specification is marked A level only.'} <a href={B.specUrl} rel="noopener">The full specification on {B.short}'s site</a>.</p>
   <Hint id="ticks" text="Ticks are saved in this browser only. The revision planner uses them to pick your weak topics." />
   <p class="muted"><span id="done">0</span> of {total} ticked · <button class="chip" type="button" id="clear">Clear my ticks</button></p>
-  {rows.map((r) => r.head ? (r.level === 2 ? <h2 class="strand-head">{r.head}</h2> : <h3>{r.head}</h3>) : (
+  {rows.map((r) => r.head ? (r.level === 2 ? <h2 class="strand-head h-ico"><Icon name="checklist" />{r.head}</h2> : <h3>{r.head}</h3>) : (
     <section>
       <h4>{r.sec.code.replace('-', ' ')} {r.sec.title} {r.sec.option && <span class="muted small-text">{r.sec.option}</span>} {r.sec.topic && <a class="small-text" href={`/questions/${r.sec.topic}/`}>questions</a>}</h4>
       <ul class="spec-list">

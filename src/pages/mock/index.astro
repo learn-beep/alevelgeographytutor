@@ -9,7 +9,7 @@ const exclude = B.mockExclude || [];
   <h1>Mock builder</h1>
   <p>Builds a paper in the shape of the {B.short} exam from real questions: each section is a whole question with all its parts and its {B.id === 'edexcel' ? 'resources' : 'figures'}, and each section comes from a different year where possible. Pick the paper and your options; the timer runs at the real paper's pace.</p>
   <div class="panel" id="setup">
-    <h3>Paper</h3>
+    <h3 class="h-ico"><Icon name="file" />Paper</h3>
     <div class="chips" id="papers">{shapes.map((s: any, i: number) => <button class="chip" type="button" data-shape={String(i)} aria-pressed={i === 0 ? 'true' : 'false'}>{s.title}</button>)}</div>
     <div id="opts"></div>
     <p class="muted" id="shape"></p>

@@ -1,4 +1,5 @@
 ---
+import { groupIcon } from '../../lib/icons.js';
 import Base from '../../layouts/Base.astro';
 import QuestionCard from '../../components/QuestionCard.astro';
 import Motif from '../../components/Motif.astro';
@@ -20,7 +21,7 @@ const short = topic.name.split(' (')[0];
 const plain = (s: string) => s.replace(/\[synoptic link \d\]/gi, '').trim();
 ---
 <Base title={`${short}: ${B.full} past-paper questions`} description={`Every ${B.short} A-level and AS Geography past-paper question on ${topic.name.charAt(0).toLowerCase() + topic.name.slice(1)} since ${B.since} (${current.length} parts), with the figures, mark schemes, examiner comments and every essay title set.`} context={`topic:${topic.slug}`}>
-  <div class="topic-head"><h1>{topic.name} <span class={`badge badge-${gi.badge}`}>{gi.short}</span></h1><Motif kind={gi.motif} /></div>
+  <div class="topic-head"><h1><Icon name={groupIcon(topic.group)} class="ico h1-ico" />{topic.name} <span class={`badge badge-${gi.badge}`}>{gi.short}</span></h1><Motif kind={gi.motif} /></div>
   <div class="where">
     <dl>
       <dt>Part of</dt><dd>{topic.group}</dd>
@@ -32,15 +33,15 @@ const plain = (s: string) => s.replace(/\[synoptic link \d\]/gi, '').trim();
   </div>
   <div class="score-note" id="myscore" hidden></div>
 
-  <h2>Specification</h2>
+  <h2 class="h-ico"><Icon name="checklist" />Specification</h2>
   <ul class="spec-list">{topic.statements.map((id) => <li><strong>{id}</strong> {plain(topic.statementText[id] || '')}{(topic.levels?.[id] === 'A level only' || (B.id === 'aqa' && !topic.asStatements?.includes(id))) && <span class="pill pill-hard" style="margin-left:.4rem">A level only</span>}</li>)}</ul>
   <p class="muted small-text">In the board's own words. <a href="/specification/">Tick these off on the checklist</a>.</p>
 
-  {essays.length > 0 && <><h2>Every essay set on this topic</h2>
+  {essays.length > 0 && <><h2 class="h-ico"><Icon name="pen" />Every essay set on this topic</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Q</th><th>Marks</th><th>Title</th></tr></thead>
   <tbody>{essays.map((q) => <tr><td>{q.series}</td><td>{q.level === 'AS' ? 'AS ' : ''}{q.paper}</td><td><a href={`#${q.id}`}>{q.question}</a></td><td>{q.marks}</td><td>{essayTitle(q.text).slice(0, 260)}</td></tr>)}</tbody></table></div></>}
 
-  <h2>Past-paper questions</h2>
+  <h2 class="h-ico"><Icon name="file" />Past-paper questions</h2>
   <p><a class="btn" href={`/questions/${topic.slug}/print/`}><Icon name="printer" />Print this topic as a pack</a></p>
   <div class="filterbar"><div class="chips" role="group" aria-label="Filter">
     <button class="chip" type="button" aria-pressed="true" data-filter="">All ({current.length})</button>
