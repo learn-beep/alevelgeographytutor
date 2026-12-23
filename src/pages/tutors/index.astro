@@ -2,6 +2,7 @@
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import tutors from '../../data/tutors.json';
+import BiologyPromo from '../../components/BiologyPromo.astro';
 ---
 <Base title="A-level Geography tutors: AQA and Edexcel, online one-to-one" description="Online one-to-one A-level Geography tutoring for AQA, Edexcel and the other boards, from experienced heads of Geography, including a Pearson author and Edexcel examiner. Paid trial lesson, no packages." context="tutors" leadLine="Tell us the year group, the exam board, the target grade and your availability, and we will arrange a trial lesson.">
   <h1>Your A-level Geography tutors</h1>
@@ -26,4 +27,5 @@ import tutors from '../../data/tutors.json';
     <li>Lessons are booked directly with your tutor from then on.</li>
   </ol>
   <p class="muted">Practising past papers by board: <a href="/aqa/">AQA</a> · <a href="/edexcel/">Edexcel</a>.</p>
+  <BiologyPromo placement="tutors" show={['classes']} variant="line" />
 </Base>
