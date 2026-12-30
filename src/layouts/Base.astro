@@ -6,6 +6,7 @@ import BottomBar from '../components/BottomBar.astro';
 import Footer from '../components/Footer.astro';
 import LeadBlock from '../components/LeadBlock.astro';
 import site from '../data/site.json';
+import Crumbs from '../components/Crumbs.astro';
 import board from '../data/board.json';
 const B: any = board;
 const { title, description = B.id ? `Free ${B.full} past-paper questions by topic, with mark schemes, examiner comments and practice, and specialist online tutors.` : 'Free AQA and Edexcel A-level Geography past-paper questions by topic, with mark schemes, examiner comments, practice and specialist online tutors.', context = 'site', lead = true, leadLine } = Astro.props;
@@ -21,6 +22,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <Crumbs title={title} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />
